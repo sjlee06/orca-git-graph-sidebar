@@ -14,8 +14,6 @@ orca plugin install sjlee06/orca-git-graph-sidebar
 
 In the community marketplace under **Settings → Plugins**, search for **Git Graph Sidebar** and select **Install**. Choose `sjlee06.git-graph` from [the `orca-git-graph-sidebar` repository](https://github.com/sjlee06/orca-git-graph-sidebar).
 
-**Upgrading from `sjlee06.commit-lanes`:** The [previous repository](https://github.com/sjlee06/orca-git-graph) keeps the old releases. Orca does not update the old ID to `sjlee06.git-graph` or transfer its approval. To switch, install the new plugin separately and review and approve it in Orca.
-
 Review the `workspace:read` and `workspace:write` permissions before approving: Git Graph Sidebar runs a trusted Node.js worker with your account's access to the machine. With the CLI, rerun the command Orca prints only if you trust the code.
 
 ## Browse commits
