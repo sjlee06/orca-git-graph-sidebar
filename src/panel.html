@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Git Graph Sidebar</title>
+    <link rel="stylesheet" href="./panel.css">
+    <script type="module" src="./panel.mjs"></script>
+  </head>
+  <body>
+    <main id="panel" aria-label="Git history">
+      <header class="toolbar">
+        <h1>Git Graph Sidebar</h1>
+        <span id="branch" class="branch" hidden></span>
+        <span id="count" class="count"></span>
+        <button id="refresh" class="icon" title="Refresh Git history" aria-label="Refresh Git history">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20 10a8 8 0 1 0-1 6M20 4v6h-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="fetch" class="fetch" type="button" title="Fetch from the selected repository’s remote" disabled>Fetch</button>
+      </header>
+      <div class="project-picker">
+        <label for="project">Project</label>
+        <select id="project"><option value="">Follow focus</option></select>
+      </div>
+      <div class="filters">
+        <div class="segmented" role="group" aria-label="Branch scope">
+          <button id="all" aria-pressed="true">All branches</button>
+          <button id="current" aria-pressed="false">Current</button>
+        </div>
+        <label class="remotes"><input id="remotes" type="checkbox" checked> Remotes</label>
+      </div>
+      <div id="comparison" class="comparison" hidden>
+        <span id="comparison-base"></span>
+        <button id="clear-comparison" class="icon" aria-label="Clear comparison base" title="Clear comparison base">×</button>
+      </div>
+      <div class="columns graph-grid" aria-hidden="true"><span>Graph</span><span>Description</span><span>Date</span></div>
+      <section id="history" aria-label="Commit history" tabindex="0">
+        <div id="rows"></div>
+        <p id="notice" class="notice" role="status">Loading Git history…</p>
+        <button id="more" class="load-more" hidden>Load older commits</button>
+      </section>
+      <section id="details" aria-label="Details" hidden>
+        <div id="splitter" role="separator" aria-label="Resize details" aria-orientation="horizontal" aria-valuemin="16" aria-valuemax="78" aria-valuenow="25" tabindex="0"></div>
+        <header class="detail-bar">
+          <span id="detail-caption"></span>
+          <button id="detail-action" hidden></button>
+          <button id="detail-close" class="icon" aria-label="Close details" title="Close details">×</button>
+        </header>
+        <div id="detail-content" tabindex="0" aria-label="Change details"></div>
+      </section>
+    </main>
+    <dialog id="patch" aria-labelledby="patch-title">
+      <div class="patch-top">
+        <div class="patch-labels"><h2 id="patch-title"></h2><p id="patch-scope"></p></div>
+        <button id="patch-editor" class="small-button">Open current file</button>
+        <button id="patch-close" class="icon" aria-label="Close diff" title="Close diff">×</button>
+      </div>
+      <p id="patch-note" role="status" hidden></p>
+      <div id="patch-lines" tabindex="0" aria-label="Unified diff"></div>
+    </dialog>
+    <div id="menu" class="menu" role="menu" hidden></div>
+    <div id="toast" role="status" hidden></div>
+  </body>
+</html>
